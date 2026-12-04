@@ -1,0 +1,38 @@
+.hero-video {
+  position: absolute;
+  inset: var(--art-mat);
+  width: calc(100% - 2 * var(--art-mat));
+  height: calc(100% - 2 * var(--art-mat));
+  object-fit: cover;
+  object-position: center;
+  pointer-events: none;
+}
+
+.hero-media-controls {
+  position: absolute;
+  z-index: 2;
+  right: calc(var(--art-mat) + .7rem);
+  bottom: calc(var(--art-mat) + .7rem);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: .45rem;
+  max-width: calc(100% - 2 * (var(--art-mat) + .7rem));
+}
+
+.hero-media-controls .view-art {
+  position: static;
+}
+
+.motion-icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  width: .5rem;
+  height: .64rem;
+  border-block: .32rem solid transparent;
+  border-left: .5rem solid currentColor;
+}
+
+@media (max-width: 720px) {
+  .hero-media-controls .view-art { min-height: 2.75rem; }
+}
