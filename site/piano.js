@@ -41,7 +41,7 @@
       compressor.knee.value = 18;
       compressor.ratio.value = 3;
       output = context.createGain();
-      output.gain.value = 0.79;
+      output.gain.value = 1.6;
       output.connect(compressor);
       compressor.connect(context.destination);
     } catch {
@@ -51,52 +51,100 @@
     return context;
   }
 
-  // The lower strings beat slightly against one another. Higher partials decay sooner.
-  const partials = [
-    [1, 0.48, 6.4], [1.0011, 0.33, 5.6], [2.0005, 0.30, 3.2],
-    [2.0024, 0.10, 2.8], [3.002, 0.21, 2.2], [4.005, 0.105, 1.6],
-    [5.010, 0.085, 1.15], [6.016, 0.042, 0.78], [7.024, 0.034, 0.56], [8.030, 0.022, 0.43],
-  ];
+  // Acoustic Kawai grand samples (VCSL, CC0). See assets/audio/ORIGEM.txt.
+  const samplePitches = [60, 62, 64, 66, 68, 70];
+  const sampleFiles = new Map();
+  const sampleBuffers = new Map();
+
+  function samplePitch(pitch) {
+    return samplePitches.reduce((best, candidate) =>
+      Math.abs(candidate - pitch) < Math.abs(best - pitch) ? candidate : best);
+  }
+
+  function fetchSample(pitch) {
+    if (!sampleFiles.has(pitch)) {
+      const request = fetch(`assets/audio/kawai-${pitch}.wav`).then(response => {
+        if (!response.ok) throw new Error('Piano sample unavailable');
+        return response.arrayBuffer();
+      });
+      sampleFiles.set(pitch, request);
+      request.catch(() => {
+        if (sampleFiles.get(pitch) === request) sampleFiles.delete(pitch);
+      });
+    }
+    return sampleFiles.get(pitch);
+  }
+
+  function loadSample(audio, pitch) {
+    if (!sampleBuffers.has(pitch)) {
+      const request = fetchSample(pitch).then(data => audio.decodeAudioData(data.slice(0)));
+      sampleBuffers.set(pitch, request);
+      request.catch(() => {
+        if (sampleBuffers.get(pitch) === request) sampleBuffers.delete(pitch);
+      });
+    }
+    return sampleBuffers.get(pitch);
+  }
+
+  function prefetchSamples() {
+    for (const pitch of samplePitches) fetchSample(pitch).catch(() => {});
+  }
+
+  if ('IntersectionObserver' in window) {
+    const observer = new window.IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        observer.disconnect();
+        prefetchSamples();
+      }
+    }, { rootMargin: '350px' });
+    observer.observe(studio);
+  } else {
+    prefetchSamples();
+  }
 
   function strike(pitch) {
     const audio = getAudio();
     if (!audio) return () => {};
     if (audio.state !== 'running') audio.resume().catch(audioError);
-    const now = audio.currentTime;
-    const hz = 440 * Math.pow(2, (pitch - 69) / 12);
-    const damper = audio.createGain();
-    damper.connect(output);
-    const oscillators = [];
-    let remaining = partials.length;
+    const anchor = samplePitch(pitch);
+    const requestedAt = Date.now();
     let released = false;
-    for (const [ratio, strength, decay] of partials) {
-      const oscillator = audio.createOscillator();
-      const envelope = audio.createGain();
-      oscillator.frequency.value = hz * ratio;
-      const peak = strength * 0.57;
-      const attack = now + 0.005 + 0.002 / ratio;
-      envelope.gain.setValueAtTime(0.00001, now);
-      envelope.gain.linearRampToValueAtTime(peak, attack);
-      envelope.gain.exponentialRampToValueAtTime(peak * 0.49, attack + Math.min(0.27, decay * 0.12));
-      envelope.gain.exponentialRampToValueAtTime(0.00008, now + decay);
-      oscillator.connect(envelope);
-      envelope.connect(damper);
-      oscillator.onended = () => {
-        oscillator.disconnect();
-        envelope.disconnect();
-        if (--remaining === 0) damper.disconnect();
-      };
-      oscillator.start(now);
-      oscillator.stop(now + decay + 0.04);
-      oscillators.push(oscillator);
-    }
-    return () => {
-      if (released || remaining === 0) return;
-      released = true;
-      const release = Math.max(now + 0.115, audio.currentTime);
+    let ended = false;
+    let source;
+    let damper;
+    let startedAt;
+
+    function releaseVoice() {
+      if (!source || ended) return;
+      const release = Math.max(startedAt + 0.115, audio.currentTime);
       damper.gain.setValueAtTime(1, release);
-      damper.gain.exponentialRampToValueAtTime(0.0001, release + 0.23);
-      for (const oscillator of oscillators) oscillator.stop(release + 0.25);
+      damper.gain.exponentialRampToValueAtTime(0.0001, release + 0.24);
+      source.stop(release + 0.26);
+    }
+
+    loadSample(audio, anchor).then(buffer => {
+      // Do not play stale notes after a slow download and a released key.
+      if (released && Date.now() - requestedAt > 500) return;
+      source = audio.createBufferSource();
+      damper = audio.createGain();
+      source.buffer = buffer;
+      source.playbackRate.value = Math.pow(2, (pitch - anchor) / 12);
+      source.connect(damper);
+      damper.connect(output);
+      source.onended = () => {
+        ended = true;
+        source.disconnect();
+        damper.disconnect();
+      };
+      startedAt = audio.currentTime;
+      source.start(startedAt);
+      if (released) releaseVoice();
+    }).catch(audioError);
+
+    return () => {
+      if (released) return;
+      released = true;
+      releaseVoice();
     };
   }
 
@@ -141,6 +189,16 @@
     const audio = getAudio();
     if (audio && audio.state !== 'running') {
       try { await audio.resume(); } catch { audioError(); }
+    }
+    if (audio) {
+      try {
+        await Promise.all([...new Set(melody.map(note => samplePitch(note.pitch)))]
+          .map(pitch => loadSample(audio, pitch)));
+      } catch {
+        audioError();
+        if (version === demoVersion) endDemo();
+        return;
+      }
     }
     if (version !== demoVersion) return;
     let delay = 0;

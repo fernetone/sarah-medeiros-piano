@@ -1,0 +1,4 @@
+Gravações de piano de cauda Kawai: Versilian Community Sample Library (VCSL), Versilian Studios e colaboradores.
+Fonte: https://github.com/sgossner/VCSL/tree/master/Chordophones/Zithers/Grand%20Piano%2C%20Kawai/Sustains
+Licença: CC0 1.0 Universal — https://creativecommons.org/publicdomain/zero/1.0/
+Amostras C3, D3, E3, F#3, G#3 e A#3 (nomes do acervo, MIDI 60–70), camada v3, rr1, Player. Processamento: corte para 7 segundos, redução para PCM estéreo 16 bits/22050 Hz e fade nas extremidades. As notas intermediárias são transpostas um semitom no navegador.
