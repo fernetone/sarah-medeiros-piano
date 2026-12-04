@@ -753,23 +753,47 @@ footer {
 }
 
 .footer-inner {
-  min-height: 5.2rem;
+  display: grid;
+  gap: 1.5rem;
+  padding-block: 1.7rem 1.55rem;
+}
+
+.footer-note {
+  max-width: 27rem;
+  font-size: 1.03rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.footer-divider {
+  border-top: 1px solid var(--rule);
+}
+
+.footer-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-}
-
-.footer-mark {
-  width: 3.65rem;
-  height: auto;
-}
-
-.footer-inner>a:last-child {
+  flex-wrap: wrap;
+  gap: .65rem 1rem;
   font-size: .89rem;
-  color: #5c5047;
+  color: var(--muted);
+}
+
+.footer-meta a {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  color: var(--wine);
+  text-decoration: none;
+}
+
+.footer-meta a:hover {
   text-decoration: underline;
   text-underline-offset: .25rem;
+}
+
+.footer-meta a span {
+  font-size: .9rem;
 }
 
 .art-dialog {
@@ -1040,7 +1064,8 @@ body:has(.art-dialog[open]) {
     padding-block: 2.9rem 3.15rem;
   }
   .footer-inner {
-    min-height: 4.7rem;
+    padding-block: 1.45rem 1.35rem;
+    gap: 1.35rem;
   }
   .eyebrow {
     font-size: .78rem;
@@ -1081,9 +1106,6 @@ body:has(.art-dialog[open]) {
   }
   .lesson-tabs {
     gap: 1.25rem;
-  }
-  .footer-inner {
-    flex-wrap: wrap;
   }
   .hero h1 {
     font-size: clamp(2.55rem, 13vw, 3.2rem);
