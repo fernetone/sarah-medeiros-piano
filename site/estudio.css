@@ -754,12 +754,12 @@ footer {
 
 .footer-inner {
   display: grid;
-  gap: 1.5rem;
-  padding-block: 1.7rem 1.55rem;
+  gap: .9rem;
+  padding-block: 1.15rem 1.05rem;
 }
 
 .footer-note {
-  max-width: 27rem;
+  max-width: 48rem;
   font-size: 1.03rem;
   line-height: 1.7;
   color: var(--muted);
@@ -1064,8 +1064,8 @@ body:has(.art-dialog[open]) {
     padding-block: 2.9rem 3.15rem;
   }
   .footer-inner {
-    padding-block: 1.45rem 1.35rem;
-    gap: 1.35rem;
+    padding-block: 1.1rem 1rem;
+    gap: .85rem;
   }
   .eyebrow {
     font-size: .78rem;
