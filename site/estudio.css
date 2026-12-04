@@ -393,7 +393,7 @@ h1 em,h2 em {
 
 .studio {
   position: relative;
-  background: url('assets/marca/grafismo-arabesco.svg') left max(var(--gutter),calc((100% - 84rem)/2)) bottom .75rem / min(40.3vw,34.5rem) auto no-repeat,
+  background: url('assets/marca/grafismo-arabesco.svg?v=2') left max(var(--gutter),calc((100% - 84rem)/2)) bottom .75rem / min(40.3vw,34.5rem) auto no-repeat,
     linear-gradient(112deg,#452530 0%,var(--wine-deep) 49%,#341d24 100%);
   color: #fbf4e7;
   border-top: 1px solid #512a34;
