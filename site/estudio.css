@@ -141,7 +141,7 @@ button:focus-visible,a:focus-visible,[tabindex]:focus-visible {
 
 .wordmark {
   display: inline-flex;
-  flex: 0 1 19rem;
+  flex: 0 1 20.392rem;
   min-width: 0;
   padding-block: .75rem;
 }
@@ -928,7 +928,7 @@ body:has(.art-dialog[open]) {
     min-height: 4.4rem;
   }
   .wordmark {
-    flex-basis: 17rem;
+    flex-basis: 18.245rem;
     padding-block: .55rem;
   }
   .menu-toggle {
