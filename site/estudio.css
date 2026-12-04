@@ -393,7 +393,8 @@ h1 em,h2 em {
 
 .studio {
   position: relative;
-  background: linear-gradient(112deg,#452530 0%,var(--wine-deep) 49%,#341d24 100%);
+  background: url('assets/marca/grafismo-arabesco.svg') left max(var(--gutter),calc((100% - 84rem)/2)) bottom .75rem / min(40.3vw,34.5rem) auto no-repeat,
+    linear-gradient(112deg,#452530 0%,var(--wine-deep) 49%,#341d24 100%);
   color: #fbf4e7;
   border-top: 1px solid #512a34;
   border-bottom: 1px solid #53323a;
@@ -717,7 +718,7 @@ h1 em,h2 em {
 
 .about {
   padding-block: clamp(3.4rem,5.75vw,6.6rem);
-  background: #f1eadd;
+  background: #f1eadd url('assets/marca/grafismo-clave.svg') 35% center / auto 85% no-repeat;
 }
 
 .about-grid {
@@ -1208,5 +1209,17 @@ body:has(.art-dialog[open]) {
 @media (prefers-reduced-motion: reduce) {
   .hero-media-controls {
     gap: .3rem;
+  }
+}
+
+/* Brand-derived decorative graphics; no layout or interaction changes. */
+@media(max-width:720px) {
+  .studio {
+    background-size: min(66vw,23rem) auto, auto;
+    background-position: left var(--gutter) bottom .4rem, center;
+  }
+  .about {
+    background-size: auto 42%;
+    background-position: right var(--gutter) top 1.5rem;
   }
 }
