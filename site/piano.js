@@ -90,17 +90,9 @@
     for (const pitch of samplePitches) fetchSample(pitch).catch(() => {});
   }
 
-  if ('IntersectionObserver' in window) {
-    const observer = new window.IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        prefetchSamples();
-      }
-    }, { rootMargin: '350px' });
-    observer.observe(studio);
-  } else {
-    prefetchSamples();
-  }
+  // Avoid downloading piano samples during the hero video's initial playback.
+  studio.addEventListener('pointerdown', prefetchSamples, { once: true });
+  studio.addEventListener('focusin', prefetchSamples, { once: true });
 
   function strike(pitch) {
     const audio = getAudio();
