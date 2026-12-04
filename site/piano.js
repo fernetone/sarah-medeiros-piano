@@ -104,8 +104,9 @@
     if (pressed.has(owner)) return;
     pressed.set(owner, { pitch, release: strike(pitch) });
     byPitch.get(pitch).classList.add('is-down');
-    value.textContent = noteNames[pitch % 12];
-    value.setAttribute('aria-label', `Nota tocada: ${value.textContent}`);
+    const noteName = noteNames[pitch % 12];
+    value.textContent = byPitch.get(pitch).classList.contains('black') ? '' : noteName;
+    value.setAttribute('aria-label', `Nota tocada: ${noteName}`);
   }
 
   function up(owner) {
