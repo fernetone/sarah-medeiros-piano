@@ -1,0 +1,15 @@
+/* Controles de medicao opcionais, com a paleta do estudio. */
+.analytics-consent {
+  position: fixed; z-index: 15; inset: auto 1rem 1rem auto;
+  width: min(32rem, calc(100% - 2rem)); max-height: min(70vh, 32rem);
+  overflow: auto; background: var(--paper); color: var(--ink);
+  border: 1px solid var(--rule); box-shadow: 0 6px 28px #26222026;
+  padding: 1.1rem 1.3rem; font: .9rem/1.55 var(--sans);
+}
+.analytics-consent h2 {font: 400 1.7rem/1.2 var(--serif); color: var(--wine); margin-bottom: .5rem;}
+.analytics-consent p + p {margin-top: .6rem;}
+.analytics-consent a, #analytics-preferences {color: var(--wine); text-decoration: underline; text-underline-offset: .2em;}
+.analytics-actions {display: flex; flex-wrap: wrap; gap: .65rem; margin-top: .9rem;}
+.analytics-actions button {flex: 1 1 10rem; min-height: 2.75rem; padding: .45rem .7rem; border: 1px solid var(--wine); color: var(--wine); background: transparent;}
+.analytics-actions button:hover {background: var(--wine); color: var(--paper);}
+#analytics-preferences {border: 0; background: transparent; padding: .25rem 0; font: inherit;}
