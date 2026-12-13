@@ -1223,3 +1223,39 @@ body:has(.art-dialog[open]) {
     background-position: right var(--gutter) top 1.5rem;
   }
 }
+
+/* Duvidas sobre as aulas: conteudo editorial integrado ao estudio. */
+.lesson-faq {
+  padding-block: clamp(3.4rem,5.75vw,6.6rem);
+  border-top: 1px solid var(--rule);
+}
+.lesson-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0,.84fr) minmax(0,1fr);
+  gap: clamp(2rem,8vw,8rem);
+  align-items: start;
+}
+.lesson-faq h2 {
+  font: 400 clamp(2.65rem,4.2vw,4.6rem)/1.1 var(--serif);
+  letter-spacing: -.035em;
+  margin: 1.1rem 0;
+}
+.lesson-faq-intro,.lesson-faq-item p {
+  color: var(--muted);
+  line-height: 1.72;
+  text-wrap: pretty;
+}
+.lesson-faq-item {
+  padding-block: 1.05rem;
+  border-bottom: 1px solid var(--rule);
+}
+.lesson-faq-item:first-child { padding-top: 0; }
+.lesson-faq-item:last-child { border-bottom: 0; padding-bottom: 0; }
+.lesson-faq-item h3 {
+  font: 400 1.55rem/1.25 var(--serif);
+  color: var(--wine);
+  margin-bottom: .45rem;
+}
+@media(max-width:720px) {
+  .lesson-faq-grid { grid-template-columns: minmax(0,1fr); gap: 1.8rem; }
+}
