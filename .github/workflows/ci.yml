@@ -1,0 +1,41 @@
+name: Qualidade do site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static-site:
+    name: Configuração, JavaScript e HTTP
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PIANO_BIND_IP: 127.0.0.1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validar JavaScript
+        run: |
+          node --check site/analytics.js
+          node --check site/pagina.js
+          node --check site/piano.js
+      - name: Validar configuração do Compose
+        run: docker compose config --quiet
+      - name: Iniciar site isolado
+        run: docker compose up -d --wait
+      - name: Conferir conteúdo público
+        run: |
+          curl --fail --silent --show-error http://127.0.0.1:8187/ --output /tmp/sarah-index.html
+          grep -q 'Sarah Medeiros' /tmp/sarah-index.html
+          curl --fail --silent --show-error http://127.0.0.1:8187/robots.txt
+          curl --fail --silent --show-error http://127.0.0.1:8187/sitemap.xml
+      - name: Encerrar contêineres de teste
+        if: always()
+        run: docker compose down

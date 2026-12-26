@@ -1,0 +1,29 @@
+# Credenciais e configurações privadas
+.env
+.env.*
+!.env.example
+.dev.vars*
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dados de atendimento e arquivos de trabalho
+data/
+backups/
+private/
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+*.log
+*.zip
+
+# Dependências e arquivos locais
+node_modules/
+.wrangler/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
