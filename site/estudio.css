@@ -762,17 +762,27 @@ h1 em,h2 em {
   margin-top: 0;
 }
 
+.about-actions .primary {
+  background: #56634d;
+  border-color: #56634d;
+}
+
+.about-actions .primary:hover {
+  background: #45503e;
+  border-color: #45503e;
+}
+
 .instagram-button {
   padding-inline: .9rem;
-  background: #56634d;
-  border: 1px solid #56634d;
+  background: var(--wine);
+  border: 1px solid var(--wine);
   color: #fff9ee;
   transition: background .2s,border-color .2s;
 }
 
 .instagram-button:hover {
-  background: #45503e;
-  border-color: #45503e;
+  background: #45202a;
+  border-color: #45202a;
 }
 
 @media(max-width:1200px) {
